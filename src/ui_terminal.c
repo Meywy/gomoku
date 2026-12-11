@@ -4,21 +4,21 @@
 
 static char cell_symbol(Cell c) {
   switch (c) {
-    case BLACK: return 'X';
-    case WHITE: return 'O';
-    default:    return '.';
+    case CELL_BLACK: return 'X';
+    case CELL_WHITE: return 'O';
+    default:         return '.';
   }
 }
 
 static void draw_board(const Game *game) {
-  printf("\n   ");
+  printf("\n  ");
   for (int col = 0; col < BOARD_SIZE; col++) {
-    printf("%3d", col);
+    printf("%3d", col + 1);
   }
   printf("\n");
 
   for (int row = 0; row < BOARD_SIZE; row++) {
-    printf("%2d ", row);
+    printf("%2d ", row + 1);
     for (int col = 0; col < BOARD_SIZE; col++) {
       printf(" %c ", cell_symbol(game->board[row][col]));
     }
@@ -31,9 +31,9 @@ void run_terminal_ui(void) {
   Game game;
   game_init(&game);
 
-  while (game.winner == EMPTY && !is_game_draw(&game)) {
+  while (game.winner == CELL_EMPTY && !is_game_draw(&game)) {
     draw_board(&game);
-    printf("Player %s (row col): ", game.current_player == BLACK ? "Black (X)" : "White (O)");
+    printf("Player %s (row col): ", game.current_player == CELL_BLACK ? "Black (X)" : "White (O)");
 
     int row = -1;
     int col = -1;
@@ -44,15 +44,17 @@ void run_terminal_ui(void) {
       continue;
     }
 
-    if (!game_place(&game, row, col)) {
+    int idx_row = row - 1;
+    int idx_col = col - 1;
+    if (!game_place(&game, idx_row, idx_col)) {
       printf("Invalid move at (%d, %d).\n", row, col);
     }
   }
 
   draw_board(&game);
-  if (game.winner == BLACK) {
+  if (game.winner == CELL_BLACK) {
     puts("Black won the game! Congratulations.");
-  } else if (game.winner == WHITE) {
+  } else if (game.winner == CELL_WHITE) {
     puts("White won the game! Congratulations.");
   } else {
     puts("Game ended in a draw.");
