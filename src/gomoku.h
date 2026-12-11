@@ -6,9 +6,9 @@
 #define BOARD_SIZE 15
 
 typedef enum {
-  EMPTY = 0,
-  WHITE = 1,
-  BLACK = 2
+  CELL_EMPTY = 0,
+  CELL_WHITE = 1,
+  CELL_BLACK = 2
 } Cell;
 
 typedef struct {
