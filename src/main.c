@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include "gomoku.h"
 #include "ui.h"
 
 
@@ -14,7 +13,16 @@ int main(int argc, char **argv) {
       run_visual_ui();
       return 0;
     }
-    fprintf(stderr, "Unknown option: %s\n", argv[1]);
+    if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {
+      puts( "Usage:\n"
+          "Options:\n"
+          "   -h | --help   Print usage information and exit.\n"
+          "   -t | --term   Start new terminal game.\n"
+          "   -v | --visual Start new visual game."
+          );
+      return 0;
+    }
+    fprintf(stderr, "Unknown option: '%s'\n", argv[1]);
     return 1;
   }
 
