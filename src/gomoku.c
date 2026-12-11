@@ -3,11 +3,11 @@
 void game_init(Game *game) {
     for (int r = 0; r < BOARD_SIZE; r++) {
         for (int c = 0; c < BOARD_SIZE; c++) {
-            game->board[r][c] = EMPTY;
+            game->board[r][c] = CELL_EMPTY;
         }
     }
-    game->current_player = BLACK;
-    game->winner = EMPTY;
+    game->current_player = CELL_BLACK;
+    game->winner = CELL_EMPTY;
     game->moves_played = 0;
 }
 
@@ -27,12 +27,12 @@ static int count_direction(const Game *game, int row, int col, int dr, int dc, C
 
 Cell check_winner(const Game *game, int last_row, int last_col) {
     if (last_row < 0 || last_row >= BOARD_SIZE || last_col < 0 || last_col >= BOARD_SIZE) {
-        return EMPTY;
+        return CELL_EMPTY;
     }
 
     Cell player = game->board[last_row][last_col];
-    if (player == EMPTY) {
-        return EMPTY;
+    if (player == CELL_EMPTY) {
+        return CELL_EMPTY;
     }
 
     const int dirs[4][2] = {
@@ -54,21 +54,21 @@ Cell check_winner(const Game *game, int last_row, int last_col) {
         }
     }
 
-    return EMPTY;
+    return CELL_EMPTY;
 }
 
 bool is_game_draw(const Game *game) {
-    return game->winner == EMPTY && game->moves_played >= BOARD_SIZE * BOARD_SIZE;
+    return game->winner == CELL_EMPTY && game->moves_played >= BOARD_SIZE * BOARD_SIZE;
 }
 
 bool game_place(Game *game, int row, int col) {
-    if (game->winner != EMPTY || is_game_draw(game)) {
+    if (game->winner != CELL_EMPTY || is_game_draw(game)) {
         return false;
     }
     if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
         return false;
     }
-    if (game->board[row][col] != EMPTY) {
+    if (game->board[row][col] != CELL_EMPTY) {
         return false;
     }
 
@@ -76,10 +76,10 @@ bool game_place(Game *game, int row, int col) {
     game->moves_played++;
 
     Cell win = check_winner(game, row, col);
-    if (win != EMPTY) {
+    if (win != CELL_EMPTY) {
         game->winner = win;
     } else if (!is_game_draw(game)) {
-        game->current_player = (game->current_player == BLACK) ? WHITE : BLACK;
+        game->current_player = (game->current_player == CELL_BLACK) ? CELL_WHITE : CELL_BLACK;
     }
 
     return true;
