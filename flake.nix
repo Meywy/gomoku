@@ -25,8 +25,13 @@
               gcc
               gnumake
               raylib
+              libglvnd
               pkg-config
             ];
+
+            shellHook = ''
+              export LD_LIBRARY_PATH="/run/opengl-driver/lib:${pkgs.lib.makeLibraryPath [ pkgs.libglvnd pkgs.raylib ]}:$LD_LIBRARY_PATH"
+            '';
           };
         });
 
@@ -37,21 +42,17 @@
         {
           default = pkgs.stdenv.mkDerivation {
             pname = "gomoku";
-            version = "0.0.1";
-            src = ./src;
+            version = "0.1.0";
+            src = ./.;
 
             nativeBuildInputs = with pkgs; [
+              gnumake
               pkg-config
             ];
 
             buildInputs = with pkgs; [
               raylib
             ];
-
-           
-            buildPhase = ''
-                $CC -O2 -Wall -Wextra -std=c17 src/*.c -o gomoku $(pkg-config --cflags --libs raylib)
-            '';
 
             installPhase = ''
               mkdir -p $out/bin
@@ -61,4 +62,3 @@
         });
     };
 }
-
