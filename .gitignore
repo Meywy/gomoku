@@ -1,0 +1,12 @@
+# Build artifacts
+/build/
+/gomoku
+
+# Object and dependency files
+*.o
+*.d
+
+# Editor/OS files
+*.swp
+*~
+.DS_Store
